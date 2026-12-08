@@ -1,101 +1,109 @@
-﻿<!DOCTYPE html>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>Cafe QR Order</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizza Cafe - Main Chonk Matyan Wala</title>
 <style>
-body{font-family:Arial;background:#fff8f0;margin:0;padding:20px;text-align:center}
-.box{background:white;padding:20px;border-radius:15px;max-width:500px;margin:auto;box-shadow:0 0 10px #ccc}
-button{background:#e67e22;color:white;padding:12px;border:none;border-radius:10px;width:100%;font-size:16px;cursor:pointer;margin-top:10px}
-input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
-.item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:10px 0;text-align:left}
-.item button{width:35px;padding:5px;background:#333}
-.qty{margin:0 10px;font-weight:bold}
-.green{background:#27ae60}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#7a0000;color:#fff;padding-bottom:130px}
+.top{text-align:center;padding:16px 12px 10px;background:#5a0000;position:sticky;top:0;z-index:10}
+.top h1{font-family:Georgia,serif;font-size:44px;color:#ffd700;font-style:italic}
+.top p{font-size:13px}
+.badge{background:#ffd700;color:#7a0000;display:inline-block;padding:6px 14px;border-radius:20px;font-weight:bold;font-size:13px;margin-top:8px}
+.info{background:#fff;color:#333;margin:12px;border-radius:14px;padding:12px;text-align:center;font-size:13px;line-height:1.5}
+.info b{color:#b00000}
+.cat{padding:14px 12px 4px}
+.cat h2{background:#ffd700;color:#7a0000;padding:11px 14px;border-radius:10px;font-size:19px;text-transform:uppercase}
+.sub{font-size:13px;color:#ffd700;padding:6px 14px}
+.item{background:#fff;color:#222;margin:8px 12px;border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item b{font-size:14px;line-height:1.3}
+.item span{font-size:11px;color:#666;display:block;margin-top:2px}
+.price{color:#b00000;font-weight:bold;font-size:14px;white-space:nowrap}
+.code{background:#7a0000;color:#ffd700;font-size:11px;padding:2px 7px;border-radius:10px;display:inline-block;margin-bottom:3px}
+.add{background:#7a0000;color:#fff;border:none;padding:8px 13px;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:5px}
+.cart{position:fixed;bottom:0;left:0;right:0;background:#111;padding:12px}
+.orderBtn{background:#25D366;color:#fff;border:none;padding:12px;border-radius:25px;font-weight:bold;font-size:15px;width:100%;margin-top:8px;cursor:pointer}
+.clearBtn{background:transparent;color:#aaa;border:none;font-size:12px;margin-top:6px;width:100%}
+.footer{text-align:center;padding:16px;font-size:13px;line-height:1.6}
 </style>
 </head>
 <body>
 
-<div class="box" id="page1">
-<h1>☕ My Cafe</h1>
-<p>Scan QR to See Menu & Order From Your Table</p>
-<img id="qrImg" src="" style="width:220px">
-<p><b>Scan this QR from your table</b></p>
-<button onclick="openMenu()">Click Here To Open Menu</button>
-<hr>
-<p>📍 Larkana, Sindh<br>📞 0300-1234567<br>🕐 10 AM - 11 PM</p>
+<div class="top">
+<small>We Deliver to DoorStep in 45 Minutes - Delivery 100 Rs</small>
+<h1>Pizza Cafe</h1>
+<p>Main Chonk Matyan Wala</p>
+<div class="badge">MENU - Minimum Order 1000/-</div>
 </div>
+<div class="info">📍 <b>Main Chonk Matyan Wala</b> | 🕛 12:00 AM to 12:30 PM<br>📞 0304-8125155 / 0317-8281073<br><b>Tap + ADD to add to order, then Order on WhatsApp</b></div>
 
-<div class="box" id="page2" style="display:none">
-<h2>🍽️ Menu - Order From Table</h2>
-<label>Your Sitting / Table Number:</label>
-<select id="table">
-<option>Table 1 - Inside</option>
-<option>Table 2 - Inside</option>
-<option>Table 3 - Family Hall</option>
-<option>Table 4 - Outdoor</option>
-<option>Table 5 - Outdoor</option>
-<option>Table 6 - VIP</option>
-</select>
-<input type="text" id="custName" placeholder="Your Name">
-<div id="menu"></div>
-<h3>Total: Rs <span id="total">0</span></h3>
-<button class="green" onclick="placeOrder()">✅ Place Order</button>
-<button onclick="goBack()">⬅ Back to QR</button>
-<div id="done"></div>
+<div class="cat"><h2>🌯 Shawarma</h2></div><div id="g1"></div>
+<div class="cat"><h2>🫓 Partha Roll</h2></div><div id="g2"></div>
+<div class="cat"><h2>🍔 Burgers</h2></div><div id="g3"></div>
+<div class="cat"><h2>🍗 Wings & Snacks</h2></div><div id="g4"></div>
+<div class="cat"><h2>🍟 Fries, Pasta & Snacks</h2></div><div id="g5"></div>
+
+<div class="cat"><h2>🍔 BURGER DEALS</h2></div><div id="g6"></div>
+
+<div class="cat"><h2>👨‍👩‍👧‍👦 FAMILY DEALS</h2></div><div id="g7"></div>
+
+<div class="cat"><h2>🍕 PIZZA DEALS - Regular Flavours</h2></div>
+<div class="sub">7" Small 700/- | 10" Medium 1100/- | 13" Large 1500/- | 16" X-Large 1900/-</div><div id="g8"></div>
+
+<div class="cat"><h2>🍕 PIZZA PREMIUM FLAVOURS</h2></div>
+<div class="sub">7" Small 800/- | 10" Medium 1250/- | 13" Large 1650/- | 16" X-Large 2100/-</div><div id="g9"></div>
+
+<div class="cat"><h2>👑 ROYAL FLAVOURS - 1: Doner Malai / 2: Double Cheese</h2></div>
+<div class="sub">10" Medium 1350/- | 13" Large 1700/- | 16" X-Large 2250/-</div><div id="g10"></div>
+
+<div class="cat"><h2>🎁 PIZZA DEALS - PD1 to PD9</h2></div><div id="g11"></div>
+
+<div class="cat"><h2>⭐ FLAVOUR PIZZA DEALS</h2></div><div id="g12"></div>
+
+<div class="cat"><h2>➕ EXTRA TOPPING</h2></div>
+<div class="sub">Small 100/- | Medium 150/- | Large 200/- | Family 300/- | Special Sauce Rs:100/-</div>
+
+<div class="footer"><b>PIZZA CAFE</b><br>Main Chonk Matyan Wala<br>Delivery 45 Min - Charges 100 Rs - Min Order 1000/-<br>📞 0304-8125155 / 0317-8281073</div>
+
+<div class="cart">
+<b id="totalText">Cart: 0 items - Rs 0</b><br><span id="cartDetail" style="font-size:12px;color:#ccc">Tap + ADD to add items</span>
+<button class="orderBtn" onclick="sendOrder()">🟢 ORDER ON WHATSAPP</button>
+<button class="clearBtn" onclick="clearCart()">Clear Cart</button>
 </div>
 
 <script>
-let menuItems = [
-{name:"Chicken Biryani", price:350, qty:0},
-{name:"Zinger Burger", price:450, qty:0},
-{name:"Chicken Karahi", price:900, qty:0},
-{name:"Cold Coffee", price:300, qty:0},
-{name:"Chai - Special", price:100, qty:0},
-{name:"Fries", price:200, qty:0}
-];
-
-let realLink = window.location.href.split('#')[0] + "#menu";
-document.getElementById('qrImg').src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(realLink);
-
-if(window.location.hash == "#menu"){
-document.getElementById('page1').style.display='none';
-document.getElementById('page2').style.display='block';
-}
-
-function showMenu(){
-let html="";
-menuItems.forEach((item,i)=>{
-html += `<div class="item"><div><b>${item.name}</b><br>Rs ${item.price}</div>
-<div><button onclick="changeQty(${i},-1)">-</button><span class="qty">${item.qty}</span><button onclick="changeQty(${i},1)">+</button></div></div>`;
+const WA="923048125155";
+let cart={};
+const G={
+g1:[["Small Shwarma",150,""],["Large Shwarma",200,""],["Zinger Shwarma",300,""],["Crunchy Wrap",400,""],["Chicken Cheese Shwarma",250,""],["Zinger Cheese Shwarma",350,""],["Vegetarian Shwarma",120,""],["Special Wrap",450,""],["Platter Shwarma",400,""]],
+g2:[["Pratha Roll",250,""],["Zinger Pratha Roll",350,""],["Zinger Cheese Pratha Roll",400,""],["Chicken Cheese Pratha Roll",300,""]],
+g3:[["Zinger Burger",350,""],["Zinger Cheese Burger",400,""],["Chicken Burger",250,""],["Petty Burger",300,""],["Chicken Cheese Burger",300,""],["Pizza Burger",450,""],["Tower Burger",500,""],["Mighty Burger",350,""]],
+g4:[["Wings 10 Pcs",600,""],["Wings 20 Pcs",1150,""],["Chicken Patty (Add On)",100,""],["Cheese (Add On)",100,""],["Beef Patty (Add On)",100,""]],
+g5:[["Loaded Fries Small",350,""],["Loaded Fries Large",600,""],["Fries Small",150,""],["Fries Medium",250,""],["Fries Large",300,""],["Fries Family",400,""],["Cheese Stick",700,""],["Nuggets 10 Pcs",600,""],["Nuggets 20 Pcs",1150,""],["Makroni Pasta Small",500,""],["Makroni Pasta Large",800,""],["Cheesy Pasta Small",500,""],["Cheesy Pasta Large",800,""],["Crunchy Pasta Small",500,""],["Crunchy Pasta Large",800,""],["Spelt Pasta Small",500,""],["Spelt Pasta Large",800,""]],
+g6:[["Zinger Burger + 1 Regular Fries + 1 Regular Drink",530,"BD1"],["Chicken Burger + 1 Regular Fries + 1 Regular Drink",450,"BD2"],["Zinger Burger + 5 Hot Wings + 1 Regular Drink",700,"BD3"],["2 Zinger Burger + 500ml Drink",770,"BD4"],["2 Zinger Burger + 1 Ltr Drink + 5 Chicken Nuggets",1130,"BD5"],["5 Zinger Burger + 1.5 Ltr Drink",1900,"BD6"]],
+g7:[["Deal 1: 1 Small Pizza + 2 Zinger Burger + 5 Chicken Nuggets + 1.5 Ltr Drink",1850,"Deal 1"],["Deal 2: 1 Large Kabab Crust Pizza + 10 Nuggets + 1.5 Ltr Drink",2350,"Deal 2"],["Deal 3: 1 Large Tikka Pizza + 2 Chicken Burger + 1.5 Ltr Drink",2100,"Deal 3"]],
+g8:[["Chicken Tikka Pizza",0,"Size Price Above"],["Chicken Tikka BarBQ Pizza",0,""],["Tanduri Pizza",0,""],["Hot & Spicy Pizza",0,""],["Chicken Fajita Pizza",0,""],["Chicken Tikka Mini Pizza",0,""],["Mashroom Pizza",0,""],["Grilled Pizza",0,""],["Pepperoni Pizza",0,""]],
+g9:[["Special Cafe Pizza",0,"Premium Size Price"],["Malai Boti Pizza",0,""],["Chicken Achari Pizza",0,""],["Chicken Kofta Pizza",0,""],["Kabab Crust Pizza",0,""],["Crown Crust Pizza",0,""],["Chicken Lover Pizza",0,""],["Chicken Stuffer Pizza",0,""],["Chicken Bihari Kabab Pizza",0,""]],
+g10:[["Doner Malai Pizza",0,"Royal Price"],["Double Cheese Pizza",0,""]],
+g11:[["1 Small Pizza + 1 Ltr Drink",730,"PD1"],["1 Medium Pizza + 1 Ltr Drink",1200,"PD2"],["1 Large Pizza + 1 Ltr Drink",1600,"PD3"],["1 X-Large Pizza + 1.5 Ltr Drink",2000,"PD4"],["2 Medium Pizza + 1 Ltr Drink",2300,"PD5"],["2 Small Pizza + 1 Ltr Drink",1500,"PD6"],["2 Large Pizza + 1 Ltr Drink",3100,"PD7"],["3 Small Pizza + 1 Ltr Drink",2200,"PD8"],["2 X-Large Pizza + 1.5 Ltr Drink",4000,"PD9"]],
+g12:[["Double Flavour L Pizza - Chicken Tikka + Chicken Malai",1600,"PD1"],["Four Flavour L Pizza - Kabab + Tikka + Malai + Cheesy",2100,"PD3"],["Four Flavour XL Pizza - Kabab + Tikka + Malai + Cheesy",2400,"PD4"],["Double Flavour L Pizza - Kabab Crust + Malai Boti",1800,"PD2"]]
+};
+function render(){
+for(let k in G){
+let h="";
+G[k].forEach(([n,p,c])=>{
+let priceTxt = p>0 ? `Rs ${p}/-` : `See Size Price Above`;
+h+=`<div class="item"><div>${c?`<span class="code">${c}</span>`:""}<b>${n}</b><span>Fresh & Hot - Pizza Cafe</span></div><div style="text-align:right"><div class="price">${priceTxt}</div>${p>0?`<button class="add" onclick="addItem('${n}',${p})">+ ADD</button>`:""}</div></div>`;
 });
-document.getElementById('menu').innerHTML = html;
-let total = 0;
-menuItems.forEach(item=> total += item.price*item.qty);
-document.getElementById('total').innerText = total;
+document.getElementById(k).innerHTML=h;
 }
-function changeQty(i, val){
-menuItems[i].qty += val;
-if(menuItems[i].qty<0) menuItems[i].qty=0;
-showMenu();
 }
-function openMenu(){
-document.getElementById('page1').style.display='none';
-document.getElementById('page2').style.display='block';
-showMenu();
-}
-function goBack(){
-document.getElementById('page2').style.display='none';
-document.getElementById('page1').style.display='block';
-}
-function placeOrder(){
-let table = document.getElementById('table').value;
-let name = document.getElementById('custName').value;
-let total = document.getElementById('total').innerText;
-if(total=="0"){alert("Please select at least 1 item"); return;}
-document.getElementById('done').innerHTML = `<br><div style="background:#e8f8e8;padding:15px;border-radius:10px"><b>✅ Order Received!</b><br>${name} - ${table}<br>Total: Rs ${total}<br>Your food will arrive at your sitting in 15-20 mins.</div>`;
-}
-showMenu();
+function addItem(n,p){if(!cart[n])cart[n]={price:p,qty:0};cart[n].qty++;update();}
+function update(){let c=0,t=0,d=[];for(let k in cart){c+=cart[k].qty;t+=cart[k].qty*cart[k].price;d.push(cart[k].qty+"x "+k);}document.getElementById("totalText").innerText=`Cart: ${c} items - Rs ${t}`;document.getElementById("cartDetail").innerText=d.join(" | ")||"Tap + ADD to add items";}
+function clearCart(){cart={};update();}
+function sendOrder(){let c=0,t=0,l=[];for(let k in cart){c+=cart[k].qty;t+=cart[k].qty*cart[k].price;l.push(`${cart[k].qty} x ${k} = Rs ${cart[k].qty*cart[k].price}`);}if(c===0){alert("Please add some items first!");return;}let msg="Hello Pizza Cafe! I want to order:%0A%0A"+l.join("%0A")+"%0A%0A"+"Total: Rs "+t+"%0A"+"Please confirm my order. Thank you!";window.open(`https://wa.me/${WA}?text=${msg}`,"_blank");}
+render();
 </script>
-
 </body>
 </html>
