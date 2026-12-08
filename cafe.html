@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>Cafe QR Order</title>
+<style>
+body{font-family:Arial;background:#fff8f0;margin:0;padding:20px;text-align:center}
+.box{background:white;padding:20px;border-radius:15px;max-width:500px;margin:auto;box-shadow:0 0 10px #ccc}
+button{background:#e67e22;color:white;padding:12px;border:none;border-radius:10px;width:100%;font-size:16px;cursor:pointer;margin-top:10px}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
+.item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:10px 0;text-align:left}
+.item button{width:35px;padding:5px;background:#333}
+.qty{margin:0 10px;font-weight:bold}
+.green{background:#27ae60}
+</style>
+</head>
+<body>
+
+<div class="box" id="page1">
+<h1>☕ My Cafe</h1>
+<p>Scan QR to See Menu & Order From Your Table</p>
+<img id="qrImg" src="" style="width:220px">
+<p><b>Scan this QR from your table</b></p>
+<button onclick="openMenu()">Click Here To Open Menu</button>
+<hr>
+<p>📍 Larkana, Sindh<br>📞 0300-1234567<br>🕐 10 AM - 11 PM</p>
+</div>
+
+<div class="box" id="page2" style="display:none">
+<h2>🍽️ Menu - Order From Table</h2>
+<label>Your Sitting / Table Number:</label>
+<select id="table">
+<option>Table 1 - Inside</option>
+<option>Table 2 - Inside</option>
+<option>Table 3 - Family Hall</option>
+<option>Table 4 - Outdoor</option>
+<option>Table 5 - Outdoor</option>
+<option>Table 6 - VIP</option>
+</select>
+<input type="text" id="custName" placeholder="Your Name">
+<div id="menu"></div>
+<h3>Total: Rs <span id="total">0</span></h3>
+<button class="green" onclick="placeOrder()">✅ Place Order</button>
+<button onclick="goBack()">⬅ Back to QR</button>
+<div id="done"></div>
+</div>
+
+<script>
+let menuItems = [
+{name:"Chicken Biryani", price:350, qty:0},
+{name:"Zinger Burger", price:450, qty:0},
+{name:"Chicken Karahi", price:900, qty:0},
+{name:"Cold Coffee", price:300, qty:0},
+{name:"Chai - Special", price:100, qty:0},
+{name:"Fries", price:200, qty:0}
+];
+
+let realLink = window.location.href.split('#')[0] + "#menu";
+document.getElementById('qrImg').src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(realLink);
+
+if(window.location.hash == "#menu"){
+document.getElementById('page1').style.display='none';
+document.getElementById('page2').style.display='block';
+}
+
+function showMenu(){
+let html="";
+menuItems.forEach((item,i)=>{
+html += `<div class="item"><div><b>${item.name}</b><br>Rs ${item.price}</div>
+<div><button onclick="changeQty(${i},-1)">-</button><span class="qty">${item.qty}</span><button onclick="changeQty(${i},1)">+</button></div></div>`;
+});
+document.getElementById('menu').innerHTML = html;
+let total = 0;
+menuItems.forEach(item=> total += item.price*item.qty);
+document.getElementById('total').innerText = total;
+}
+function changeQty(i, val){
+menuItems[i].qty += val;
+if(menuItems[i].qty<0) menuItems[i].qty=0;
+showMenu();
+}
+function openMenu(){
+document.getElementById('page1').style.display='none';
+document.getElementById('page2').style.display='block';
+showMenu();
+}
+function goBack(){
+document.getElementById('page2').style.display='none';
+document.getElementById('page1').style.display='block';
+}
+function placeOrder(){
+let table = document.getElementById('table').value;
+let name = document.getElementById('custName').value;
+let total = document.getElementById('total').innerText;
+if(total=="0"){alert("Please select at least 1 item"); return;}
+document.getElementById('done').innerHTML = `<br><div style="background:#e8f8e8;padding:15px;border-radius:10px"><b>✅ Order Received!</b><br>${name} - ${table}<br>Total: Rs ${total}<br>Your food will arrive at your sitting in 15-20 mins.</div>`;
+}
+showMenu();
+</script>
+
+</body>
+</html>
